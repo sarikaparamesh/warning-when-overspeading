@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Warning App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Budget Tracker</h1>
+
+    <div class="container">
+        <input type="number" id="budgetInput" placeholder="Set your budget">
+        <button onclick="setBudget()">Set Budget</button>
+
+        <br><br>
+
+        <input type="number" id="expenseInput" placeholder="Enter expense">
+        <button onclick="addExpense()">Add Expense</button>
+
+        <h3>Total Expense: ₹<span id="total">0</span></h3>
+
+        <p id="warningMessage"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
