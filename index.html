@@ -1,28 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Budget Warning App</title>
-    <link rel="stylesheet" href="style.css">
+  <title>OverSpeed Warning System</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Budget Tracker</h1>
+<h1>🚗 OverSpeed Alert System</h1>
 
-    <div class="container">
-        <input type="number" id="budgetInput" placeholder="Set your budget">
-        <button onclick="setBudget()">Set Budget</button>
+<h2 id="speed">Speed: 0 km/h</h2>
 
-        <br><br>
+<input type="number" id="limit" placeholder="Enter speed limit (km/h)">
+<button onclick="startTracking()">Start Tracking</button>
 
-        <input type="number" id="expenseInput" placeholder="Enter expense">
-        <button onclick="addExpense()">Add Expense</button>
+<div id="warning"></div>
 
-        <h3>Total Expense: ₹<span id="total">0</span></h3>
+<script src="script.js"></script>
 
-        <p id="warningMessage"></p>
-    </div>
-
-    <script src="script.js"></script>
 </body>
 </html>

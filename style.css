@@ -1,29 +1,17 @@
 body {
-    font-family: Arial;
-    text-align: center;
-    background-color: #f4f4f4;
+  text-align: center;
+  font-family: Arial;
+  background: #111;
+  color: white;
 }
 
-.container {
-    background: white;
-    padding: 20px;
-    margin: auto;
-    width: 300px;
-    border-radius: 10px;
+input, button {
+  padding: 10px;
+  margin: 10px;
 }
 
-input {
-    padding: 8px;
-    margin: 5px;
-    width: 80%;
-}
-
-button {
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-#warningMessage {
-    font-weight: bold;
-    margin-top: 10px;
+#warning {
+  margin-top: 20px;
+  font-size: 25px;
+  color: red;
 }
