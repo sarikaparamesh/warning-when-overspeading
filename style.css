@@ -1,17 +1,115 @@
-body {
-  text-align: center;
-  font-family: Arial;
-  background: #111;
-  color: white;
+/* style.css */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-input, button {
-  padding: 10px;
-  margin: 10px;
+body{
+    font-family:Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
 }
 
-#warning {
-  margin-top: 20px;
-  font-size: 25px;
-  color: red;
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.card{
+    width:400px;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:6px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0072ff;
+}
+
+.meter{
+    margin-top:25px;
+    height:120px;
+    border-top-left-radius:120px;
+    border-top-right-radius:120px;
+    background:#222;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    padding-bottom:10px;
+}
+
+.needle{
+    width:4px;
+    height:85px;
+    background:red;
+    position:absolute;
+    bottom:0;
+    transform-origin:bottom center;
+    transform:rotate(-90deg);
+    transition:1s ease;
+}
+
+#result{
+    margin-top:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#fine{
+    margin-top:10px;
+    text-align:center;
+    color:#ffd369;
+    font-size:18px;
 }

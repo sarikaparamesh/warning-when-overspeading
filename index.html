@@ -1,21 +1,48 @@
+<!-- index.html -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>OverSpeed Warning System</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Overspeed Warning System</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>🚗 OverSpeed Alert System</h1>
+<div class="container">
+    <div class="card">
 
-<h2 id="speed">Speed: 0 km/h</h2>
+        <h1>🚗 Smart Overspeed Warning</h1>
+        <p class="subtitle">Drive Safe • Stay Alert</p>
 
-<input type="number" id="limit" placeholder="Enter speed limit (km/h)">
-<button onclick="startTracking()">Start Tracking</button>
+        <label>Enter Current Speed (km/h)</label>
+        <input type="number" id="speed" placeholder="Enter vehicle speed">
 
-<div id="warning"></div>
+        <label>Select Road Type</label>
+        <select id="road">
+            <option value="40">🏙️ City Road (40 km/h)</option>
+            <option value="60">🏘️ Town Road (60 km/h)</option>
+            <option value="80">🛣️ Highway (80 km/h)</option>
+            <option value="100">🚀 Expressway (100 km/h)</option>
+        </select>
+
+        <button onclick="checkSpeed()">Check Speed</button>
+
+        <div class="meter">
+            <div class="needle" id="needle"></div>
+            <span>Speed Meter</span>
+        </div>
+
+        <div id="result"></div>
+        <div id="fine"></div>
+
+    </div>
+</div>
+
+<audio id="alarm">
+<source src="https://www.soundjay.com/buttons/beep-07.mp3" type="audio/mpeg">
+</audio>
 
 <script src="script.js"></script>
-
 </body>
 </html>

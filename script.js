@@ -1,70 +1,52 @@
-let lastPosition = null;
-let lastTime = null;
+// script.js
 
-function startTracking() {
+function checkSpeed(){
 
-  if (!navigator.geolocation) {
-    alert("Geolocation not supported");
+let speed = parseInt(document.getElementById("speed").value);
+let limit = parseInt(document.getElementById("road").value);
+
+let result = document.getElementById("result");
+let fine = document.getElementById("fine");
+let alarm = document.getElementById("alarm");
+let needle = document.getElementById("needle");
+
+if(isNaN(speed)){
+    result.innerHTML = "⚠️ Please enter speed";
+    result.style.color = "yellow";
+    fine.innerHTML = "";
     return;
-  }
+}
 
-  navigator.geolocation.watchPosition(position => {
+/* Speedometer Needle Movement */
+let angle = (speed / 120) * 180 - 90;
+needle.style.transform = `rotate(${angle}deg)`;
 
-    let currentTime = new Date().getTime();
+/* Logic */
 
-    if (lastPosition !== null) {
+if(speed <= limit){
 
-      let distance = getDistance(
-        lastPosition.latitude,
-        lastPosition.longitude,
-        position.coords.latitude,
-        position.coords.longitude
-      );
-
-      let timeDiff = (currentTime - lastTime) / 1000; // seconds
-
-      let speed = (distance / timeDiff) * 3.6; // m/s to km/h
-
-      document.getElementById("speed").innerText =
-        "Speed: " + speed.toFixed(2) + " km/h";
-
-      checkSpeed(speed);
-    }
-
-    lastPosition = {
-      latitude: position.coords.latitude,
-      longitude: position.coords.longitude
-    };
-
-    lastTime = currentTime;
-
-  });
+    result.innerHTML = "✅ Safe Speed";
+    result.style.color = "lightgreen";
+    fine.innerHTML = "No Fine";
 
 }
 
-function checkSpeed(speed) {
-  let limit = document.getElementById("limit").value;
+else if(speed <= limit + 20){
 
-  if (limit && speed > limit) {
-    document.getElementById("warning").innerText =
-      "⚠️ Slow Down! Overspeeding!";
-  } else {
-    document.getElementById("warning").innerText = "";
-  }
+    result.innerHTML = "⚠️ Warning! Reduce Speed";
+    result.style.color = "orange";
+    fine.innerHTML = "Estimated Fine: ₹500";
+    alarm.play();
+
 }
 
-function getDistance(lat1, lon1, lat2, lon2) {
-  let R = 6371e3;
-  let φ1 = lat1 * Math.PI/180;
-  let φ2 = lat2 * Math.PI/180;
-  let Δφ = (lat2-lat1) * Math.PI/180;
-  let Δλ = (lon2-lon1) * Math.PI/180;
+else{
 
-  let a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
-          Math.cos(φ1) * Math.cos(φ2) *
-          Math.sin(Δλ/2) * Math.sin(Δλ/2);
+    result.innerHTML = "🚨 Danger! Overspeeding";
+    result.style.color = "red";
+    fine.innerHTML = "Estimated Fine: ₹1500";
+    alarm.play();
 
-  let c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
 
-  return R * c;
 }
